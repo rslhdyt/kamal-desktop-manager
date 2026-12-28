@@ -9,6 +9,8 @@ import { ProjectView } from "./ProjectView";
 import { UpdateBanner } from "./UpdateBanner";
 import "./App.css";
 
+const LAST_PROJECT_KEY = "lastProjectId";
+
 function App() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
@@ -19,11 +21,17 @@ function App() {
     api.projectList().then(
       (list) => {
         setProjects(list);
-        setSelected((s) => s ?? list[0]?.id ?? null);
+        const lastId = Number(localStorage.getItem(LAST_PROJECT_KEY));
+        const last = list.find((p) => p.id === lastId) ?? list[0];
+        setSelected((s) => s ?? last?.id ?? null);
       },
       (e) => setError(String(e)),
     );
   }, []);
+
+  useEffect(() => {
+    if (selected !== null) localStorage.setItem(LAST_PROJECT_KEY, String(selected));
+  }, [selected]);
 
   async function addProject() {
     const path = await open({ directory: true, title: "Choose a Kamal project folder" });
