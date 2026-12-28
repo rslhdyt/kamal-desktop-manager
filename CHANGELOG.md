@@ -6,6 +6,10 @@ All notable changes to Kamal Desktop Manager are documented here. The format is 
 
 ## [Unreleased]
 
+### Fixed
+
+- The app reopens the last selected project on launch instead of always the first one.
+
 ## [0.2.1] - 2026-10-11
 
 ### Added
