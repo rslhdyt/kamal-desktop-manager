@@ -10,12 +10,28 @@ export function UpdateBanner() {
   const [version, setVersion] = useState("");
   const [update, setUpdate] = useState<Update | null>(null);
   const [progress, setProgress] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [checkResult, setCheckResult] = useState<string | null>(null);
 
   useEffect(() => {
     getVersion().then(setVersion);
     // Dev builds and offline starts just stay quiet.
     check().then(setUpdate, () => {});
   }, []);
+
+  async function checkNow() {
+    setChecking(true);
+    setCheckResult(null);
+    try {
+      const found = await check();
+      setUpdate(found);
+      if (!found) setCheckResult("You're up to date.");
+    } catch (e) {
+      setCheckResult(`Update check failed: ${e}`);
+    } finally {
+      setChecking(false);
+    }
+  }
 
   async function install() {
     if (!update) return;
@@ -38,11 +54,16 @@ export function UpdateBanner() {
 
   return (
     <div className="mt-auto flex flex-col gap-1 px-2 pt-2 text-xs text-kumo-subtle">
-      {update && (
+      {update ? (
         <Button size="xs" variant="primary" icon={<ArrowCircleUpIcon />} disabled={progress !== null} onClick={install}>
           {progress ?? `Update to ${update.version}`}
         </Button>
+      ) : (
+        <Button size="xs" variant="ghost" icon={<ArrowCircleUpIcon />} loading={checking} onClick={checkNow}>
+          Check for updates
+        </Button>
       )}
+      {checkResult && <span role="status" className="break-words">{checkResult}</span>}
       {version && <span>Kamal Desktop Manager {version}</span>}
     </div>
   );

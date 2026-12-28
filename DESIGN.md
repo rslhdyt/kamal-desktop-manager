@@ -113,7 +113,7 @@ in `ProjectView` is the destination as it appears on container labels; use it wh
 
 ### Layout
 
-- **Sidebar:** project list, "Add project", version and update notice at the bottom.
+- **Sidebar:** project list, "Add project", version, "Check for updates" and update notice at the bottom.
 - **Project header:** name, destination select, `production` badge, path, Reload, Remove.
 - **Summary line:** repository, local HEAD, roles, SSH user and port, accessories.
 - **Toolbar:** Deploy, Redeploy, lock and app commands, and Cancel/Kill while a run is active. Destructive buttons use the
