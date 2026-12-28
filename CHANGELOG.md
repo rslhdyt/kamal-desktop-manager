@@ -6,6 +6,11 @@ All notable changes to Kamal Desktop Manager are documented here. The format is 
 
 ## [Unreleased]
 
+### Added
+
+- "Check for updates" button next to the version in the sidebar, so you can look for a new version without restarting
+  the app.
+
 ### Fixed
 
 - The app reopens the last selected project on launch instead of always the first one.
